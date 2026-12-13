@@ -1,4 +1,4 @@
-FROM https://microsoft.com AS build
+﻿FROM https://microsoft.com AS build
 WORKDIR /src
 COPY *.csproj ./
 RUN dotnet restore

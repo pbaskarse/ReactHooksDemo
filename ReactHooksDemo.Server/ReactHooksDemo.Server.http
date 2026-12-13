@@ -1,0 +1,6 @@
+@ReactHooksDemo.Server_HostAddress = http://localhost:5184
+
+GET {{ReactHooksDemo.Server_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="ApiGateway/ApiGateway.csproj" />
+  <Project Path="AuditService/AuditService.csproj" />
+  <Project Path="NotesService/NotesService.csproj" />
+  <Project Path="ReactHooksDemo.Server/ReactHooksDemo.Server.csproj" />
+</Solution>

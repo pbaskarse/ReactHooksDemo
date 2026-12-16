@@ -26,7 +26,7 @@ export default function App() {
   const abortControllerRef = useRef(null);
   const latestRequestIdRef = useRef(0);
 
-  // Load initial data from both microservices via the API Gateway
+// Load initial data from both microservices via the API Gateway
 useEffect(() => {
   Promise.all([
     fetch(`${API_BASE}/api/notes`).then((r) => {

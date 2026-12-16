@@ -29,11 +29,11 @@ export default function App() {
   // Load initial data from both microservices via the API Gateway
 useEffect(() => {
   Promise.all([
-    fetch("${API_BASE}/api/notes").then((r) => {
+    fetch(`${API_BASE}/api/notes`).then((r) => {
       if (!r.ok) throw new Error(`Notes API error: ${r.status}`);
       return r.json();
     }),
-    fetch("${API_BASE}/api/audit").then((r) => {
+    fetch(`${API_BASE}/api/audit`).then((r) => {
       if (!r.ok) throw new Error(`Audit API error: ${r.status}`);
       return r.json();
     }),

@@ -9,7 +9,7 @@ const SubmitNoteButton = memo(function SubmitNoteButton({ onSubmit, isSubmitting
   console.log(`%c[Child Button] Rendered #${buttonRenderCount.current}`, "color: #16a34a; font-weight: bold;");
 
   return (
-    <button onClick={onSubmit} disabled={isSubmitting} style={{ marginLeft: "8px", padding: "6px 12px" }}>
+    <button onClick={onSubmit} style={{ marginLeft: "8px", padding: "6px 12px" }}>
       {isSubmitting ? "Syncing Services..." : `Save & Log Audit (Button Renders: ${buttonRenderCount.current})`}
     </button>
   );

@@ -66,13 +66,13 @@ useEffect(() => {
      try {
       // Call NotesService and AuditService in parallel through ApiGateway
       const [notesRes, auditRes] = await Promise.all([
-        fetch("${API_BASE}/api/notes", {
+        fetch(`${API_BASE}/api/notes`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(text),
           signal: controller.signal,
         }),
-        fetch("${API_BASE}/api/audit", {
+        fetch(`${API_BASE}/api/audit`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(`Created note: "${text}"`),

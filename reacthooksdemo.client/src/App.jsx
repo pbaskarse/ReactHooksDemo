@@ -46,26 +46,16 @@ export default function App() {
 
 // Load initial data from both microservices via the API Gateway
 useEffect(() => {
-   Promise.all([
+  Promise.all([
     fetchWithRetry(`${API_BASE}/api/notes`),
     fetchWithRetry(`${API_BASE}/api/audit`),
   ])
-    .then(async ([notesRes, auditRes]) => {
-      if (!notesRes.ok) throw new Error(`Notes API error: ${notesRes.status}`);
-      if (!auditRes.ok) throw new Error(`Audit API error: ${auditRes.status}`);
-
-      const [notesData, auditData] = await Promise.all([
-        notesRes.json(),
-        auditRes.json(),
-      ]);
-
+    .then(([notesData, auditData]) => {
       setNotes(notesData);
       setAuditLogs(auditData);
     })
     .catch((err) => console.error("Initial microservice fetch failed:", err));
 }, []);
-
-
 
   // 2. useCallback keeps a stable handler across re-renders
   const handleCreateNote = useCallback(async () => {

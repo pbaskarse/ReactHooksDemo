@@ -15,7 +15,7 @@ const SubmitNoteButton = memo(function SubmitNoteButton({ onSubmit, isSubmitting
   );
 });
 
-const fetchWithRetry = async (url, options = {}, retries = 3, delay = 3000) => {
+const fetchWithRetry = async (url, options = {}, retries = 10, delay = 5000) => {
   for (let i = 0; i < retries; i++) {
     try {
       const response = await fetch(url, options);

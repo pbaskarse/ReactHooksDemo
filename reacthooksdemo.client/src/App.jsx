@@ -15,6 +15,24 @@ const SubmitNoteButton = memo(function SubmitNoteButton({ onSubmit, isSubmitting
   );
 });
 
+const fetchWithRetry = async (url, options = {}, retries = 3, delay = 3000) => {
+  for (let i = 0; i < retries; i++) {
+    try {
+      const response = await fetch(url, options);
+      // Retry on Render cold start / gateway errors (502, 503, 504)
+      if (!response.ok) {
+        if ([502, 503, 504].includes(response.status) && i < retries - 1) {
+          throw new Error(`Server waking up (${response.status})`);
+        }
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      return await response.json();
+    } catch (err) {
+      if (i === retries - 1) throw err;
+      await new Promise((res) => setTimeout(res, delay));
+    }
+  }
+};
 export default function App() {
   const [notes, setNotes] = useState([]);
   const [auditLogs, setAuditLogs] = useState([]);
